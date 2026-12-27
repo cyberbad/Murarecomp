@@ -19,6 +19,8 @@ for f in (kit/'play').glob('*.dll'):shutil.copy2(f,out)
 for name in ['prepare.py','LICENSE','CREDITS.md','README.md','README.fr.md','BUILD.md','recomplauncher.json']:
     shutil.copy2(src/name,out)
 shutil.copytree(src/'assets',out/'assets')
+shutil.copytree(src/'notices',out/'notices')
+shutil.copy2(src/'SOURCES.md',out/'SOURCES.md')
 shutil.copytree(kit/'clang64/share/licenses',out/'licenses/msys2')
 shutil.copytree(kit/'dolphin/Licenses',out/'licenses/dolphin')
 shutil.copy2(kit/'dolphin/COPYING',out/'licenses/Dolphin-COPYING')
@@ -28,7 +30,7 @@ with zipfile.ZipFile(out/'tools.zip','w',zipfile.ZIP_DEFLATED,compresslevel=2) a
             for f in (root/d).rglob('*'):
                 if f.is_file() and '__pycache__' not in f.parts:z.write(f,f.relative_to(root))
     z.write(base/'libconsole.a','recomp/build/libconsole.a')
-with zipfile.ZipFile(out.with_suffix('.zip'),'w',zipfile.ZIP_DEFLATED,compresslevel=3) as z:
+with zipfile.ZipFile(Path(str(out)+'.zip'),'w',zipfile.ZIP_DEFLATED,compresslevel=3) as z:
     for f in out.rglob('*'):
         if f.is_file():z.write(f,f.relative_to(out),compress_type=zipfile.ZIP_STORED if f.suffix=='.zip' else zipfile.ZIP_DEFLATED)
 

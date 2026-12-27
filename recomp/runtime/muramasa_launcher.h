@@ -1,3 +1,4 @@
+#include "prompt_mode.h"
 // Windows front end. Called only for --prepare, --play or the standalone no-argument entry.
 #include <process.h>
 #include <direct.h>
@@ -50,7 +51,7 @@ static void mura_play(const char *dir){
   extern int gx_scale_numerator,gx_scale_denominator;
   gx_scale_numerator=scale;gx_scale_denominator=1;
   setenv("WII_RECOMP_ATTACHMENT","classic",1);setenv("WII_RECOMP_REMOTES","simulated",1);
-  setenv("MURAMASA_PAD",pad,1);setenv("WII_RECOMP_PRESENT",sync,1);
+  mura_mode=mura_parse_mode(pad);setenv("WII_RECOMP_PRESENT",sync,1);
   setenv("WII_RECOMP_FULLSCREEN",full?"1":"0",1);
   setenv("MURA_CONTROLLER_EXIT","1",1);
   fprintf(stderr,"RSFP99 scale=%d fullscreen=%d icons=%s present=%s\n",scale,full,pad,sync);

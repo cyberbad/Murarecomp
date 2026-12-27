@@ -20,6 +20,7 @@
 #include "gx_backend.h"
 #include "hardware.h"
 #include "pads.h"
+#include "prompt_mode.h"
 #include "input.h"
 #include "ios.h"
 
@@ -76,9 +77,30 @@ static void set_fullscreen(int on) {
   fullscreen = on;
 }
 
+static void show_prompt_mode(void) {
+  static int last_mode=-1,last_style=-1;
+  static const char *names[]={"Auto","Xbox","PlayStation","Wii"};
+  int mode=mura_mode, current=style();
+  if(last_mode==mode && last_style==current)return;
+  last_mode=mode;
+  last_style=current;
+  char title[100];
+  snprintf(title,sizeof title,"Murarecomp | F10 : %s%s%s",names[mode],
+           mode==M_AUTO?" / ":"",mode==M_AUTO?names[current?current:M_WII]:"");
+  glfwSetWindowTitle(window,title);
+  fprintf(stderr,"%s\n",title);
+}
+
 static void on_key(GLFWwindow *from, int key, int scancode, int action, int mods) {
   (void)from; (void)scancode;
   if (action == GLFW_REPEAT) return;
+  if (key == GLFW_KEY_F10) {
+    if (action == GLFW_PRESS) {
+      mura_cycle();
+      show_prompt_mode();
+    }
+    return;
+  }
   if (action == GLFW_PRESS && (key == GLFW_KEY_F11 || (key == GLFW_KEY_ENTER && (mods & GLFW_MOD_ALT)))) {
     set_fullscreen(!fullscreen);
     return;
@@ -222,6 +244,7 @@ void window_run(void) {
   while (!glfwWindowShouldClose(window) && !stop_signal && !mura_quit) {
     glfwWaitEventsTimeout(pads_wait_seconds());
     pads_poll();
+    show_prompt_mode();
   }
   if (stop_signal) fprintf(stderr, "console: asked to stop (signal %d)\n", (int)stop_signal);
   else fprintf(stderr, "console: the window was asked to close\n");  // By the window system: its close button, or a program closing it.

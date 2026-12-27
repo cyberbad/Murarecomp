@@ -8,11 +8,18 @@ Murarecomp adapte [wii-recomp](https://github.com/Zontex/wii-recomp) à *Muramas
 
 ## Premier lancement
 
-1. Prépare un dossier Windows en suivant [le guide de compilation](BUILD.md).
-2. Dans RecompLauncher, active les outils développeur et ajoute ce dossier comme build local. Le [manifeste](recomplauncher.json) doit se trouver à côté de `wii-recomp.exe`.
-3. Sélectionne ta copie RVZ européenne et laisse la compilation se terminer. Prévois au moins 5 Go libres, un processeur x86-64-v3 et un pilote Vulkan.
+1. [Télécharge la version Windows](https://github.com/cyberbad/Murarecomp/releases/tag/v0.1.1) et extrais le ZIP dans un dossier accessible en écriture. Prévois 5 Go libres, un processeur x86-64-v3 et un pilote Vulkan.
+2. Ouvre PowerShell dans ce dossier et adapte le chemin du disque dans la commande ci-dessous.
+3. Après la compilation, ouvre directement `wii-recomp.exe` pour les prochaines parties.
 
-Pour lancer le jeu sans RecompLauncher, suis les [commandes de test](BUILD.md#local-smoke-test).
+~~~powershell
+.\wii-recomp.exe --prepare "--game=D:\Jeux\Muramasa.rvz"
+if ($LASTEXITCODE -eq 0) { .\wii-recomp.exe --play }
+~~~
+
+F10 change les icônes pour la session en cours. En mode Auto, la manette du joueur 1 détermine les icônes. F11 change le mode d’affichage.
+
+[Compiler le projet](BUILD.md) · [Sources des dépendances](SOURCES.md)
 
 ## Réglages et commandes
 
@@ -22,7 +29,7 @@ Pour lancer le jeu sans RecompLauncher, suis les [commandes de test](BUILD.md#lo
 | Affichage | Fenêtre, plein écran ou automatique selon le mode Big Picture. F11 pour basculer. |
 | Icônes | Automatiques, Xbox, PlayStation ou Wii |
 | Valider / Annuler | Xbox B / A · PlayStation cercle / croix |
-| Quitter | Maintenir L3 et R3 pendant deux secondes, en dehors d’une sauvegarde |
+| Quitter | Maintenir L3 et R3 pendant cinq secondes, en dehors d’une sauvegarde |
 
 ## État des tests
 

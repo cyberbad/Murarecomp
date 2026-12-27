@@ -29,5 +29,5 @@ $env:RECOMPLAUNCHER_MODE = 'bigpicture'
 
 A second preparation should report Already built. Increment VERSION in prepare.py when changing the generated title ABI, compiler or source translation. The executable loads the title from game/RSFP99.wrd. The imported console name must remain wii-recomp.exe.
 
-The settings file is muramasa.ini. Values are scale (1 to 4), icons (auto, xbox, ps, wii), screen (auto, window, fullscreen), present (fifo, mailbox, immediate). SDL3 maps physical face-button positions. F11 toggles fullscreen. Hold both sticks for two seconds to close the game. The existing generic command line accepting a WRD remains available.
+The settings file is muramasa.ini. Values are scale (1 to 4), icons (auto, xbox, ps, wii), screen (auto, window, fullscreen), present (fifo, mailbox, immediate). SDL3 maps physical face-button positions. F11 toggles fullscreen. Hold both sticks for five seconds to close the game. The existing generic command line accepting a WRD remains available.
 

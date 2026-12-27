@@ -1,15 +1,5 @@
 #include <stdio.h>
-extern _Atomic int murapad;
-static int style(void){
- const char *s=getenv("MURAMASA_PAD");
- if(s && !strcmp(s,"ps"))return 2;
- if(s && !strcmp(s,"xbox"))return 1;
- if(s && !strcmp(s,"wii"))return 0;
- const char *fallback=getenv("RECOMPLAUNCHER_PAD");
- if(!murapad && fallback && !strcmp(fallback,"playstation"))return 2;
- if(!murapad && fallback && !strcmp(fallback,"xbox"))return 1;
- return murapad;
-}
+#include "prompt_mode.h"
 static unsigned identify(const unsigned char *src){
  unsigned h=2166136261u;
  for(int i=0;i<32768;i++) h=(h^src[i])*16777619u;

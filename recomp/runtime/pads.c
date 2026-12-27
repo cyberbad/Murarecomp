@@ -14,7 +14,8 @@
 #include "input.h"
 #include "pad_map.h"
 #include "pads.h"
-_Atomic int murapad=0;
+#include "prompt_mode.h"
+_Atomic int murapad=0, mura_mode=0;
 
 enum { PADS = 8, VIRTUAL_PADS = 4, COMMANDS = 64, RUMBLE_REFRESH_MS = 100, RUMBLE_FOR_MS = 250, BATTERY_EVERY_MS = 5000,
        STATS_EVERY_MS = 5000 };
@@ -150,8 +151,8 @@ static void pad_added(SDL_JoystickID id) {
   enable_sensor(pad, pad->motion_gyro);
   if (pad->has_left_accel) enable_sensor(pad, SDL_SENSOR_ACCEL_L);
   pad->player = choose_player(pad);
-  if(pad->player==0) murapad=(type==SDL_GAMEPAD_TYPE_PS5 || type==SDL_GAMEPAD_TYPE_PS4 || type==SDL_GAMEPAD_TYPE_PS3)?2:
-   (SDL_GetGamepadVendor(gamepad)==0x057e?0:1);
+  if(pad->player==0) murapad=(type==SDL_GAMEPAD_TYPE_PS5 || type==SDL_GAMEPAD_TYPE_PS4 || type==SDL_GAMEPAD_TYPE_PS3 || SDL_GetGamepadVendor(gamepad)==0x054c)?M_PS:
+   (SDL_GetGamepadVendor(gamepad)==0x057e?M_WII:M_XBOX);
   pad_count++;
   if (pad->player < 0) {
     fprintf(stderr, "controllers: %s connected, but no player takes a controller: set a player's source to pad in controllers.ini\n", pad->name);
@@ -266,7 +267,7 @@ static void pass_to_player(Pad *pad, float seconds, uint64_t now_ms) {
     const uint32_t combo=PAD_LEFT_STICK|PAD_RIGHT_STICK;
     if((state.buttons&combo)!=combo)since=0;
     else if(!since)since=now_ms;
-    else if(now_ms-since>=2000)mura_quit=1;
+    else if(now_ms-since>=5000)mura_quit=1;
   }
   pad->last_buttons = state.buttons;
   input_pad_buttons(player, pad_wii_buttons(&state, layout));

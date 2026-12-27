@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "../recomp/runtime/muramasa.h"
-_Atomic int murapad;
+_Atomic int murapad,mura_mode;
 static unsigned char pixels[512*512*4];
 static void check_face(int x,int y,const unsigned char *expected) {
   for(int j=0;j<7;j++)for(int i=0;i<5;i++){
@@ -12,6 +12,15 @@ static void check_face(int x,int y,const unsigned char *expected) {
   }
 }
 int main(void){
+  mura_mode=mura_parse_mode("auto");
+  murapad=M_XBOX; assert(style()==1);
+  murapad=M_PS; assert(style()==2);
+  mura_cycle(); assert(style()==1);
+  mura_cycle(); assert(style()==2);
+  murapad=M_XBOX; assert(style()==2);
+  mura_cycle(); assert(style()==0);
+  mura_cycle(); assert(style()==1);
+  assert(mura_parse_mode("ps")==M_PS && mura_parse_mode("wii")==M_WII);
   const unsigned char B[]={30,17,17,30,17,17,30},circle[]={14,17,17,17,17,17,14};
   for(int pad=1;pad<=2;pad++){
     memset(pixels,123,sizeof pixels);
