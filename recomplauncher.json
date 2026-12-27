@@ -1,0 +1,218 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Murarecomp",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Muramasa: The Demon Blade (Wii, Europe, RSFP99)",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "rvz",
+            "iso",
+            "gcz",
+            "wbfs"
+          ]
+        }
+      ],
+      "check": {
+        "ids": [
+          "RSFP99"
+        ]
+      }
+    }
+  ],
+  "prepare": {
+    "program": [
+      "wii-recomp.exe"
+    ],
+    "args": [
+      "--prepare",
+      "--data",
+      "{data}",
+      "--game={input:game}"
+    ],
+    "label": "Préparation de Murarecomp",
+    "keeps_copy": true,
+    "done": [
+      "{data}/game/RSFP99.wrd",
+      "{data}/game/build.txt"
+    ]
+  },
+  "start": {
+    "program": [
+      "wii-recomp.exe"
+    ],
+    "args": [
+      "--play",
+      "--data",
+      "{data}"
+    ],
+    "opens": "game"
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "ini",
+      "file": [
+        {
+          "path": "{data}/muramasa.ini"
+        }
+      ],
+      "new": {
+        "scale": "3",
+        "screen": "auto",
+        "icons": "auto",
+        "present": "fifo"
+      }
+    }
+  ],
+  "folders": {
+    "game": [
+      {
+        "path": "{data}/game"
+      }
+    ],
+    "logs": [
+      {
+        "path": "{data}/logs"
+      }
+    ]
+  },
+  "saves": [
+    "{data}/saves"
+  ],
+  "settings": [
+    {
+      "id": "scale",
+      "label": "Résolution interne",
+      "group": "Vidéo",
+      "in": "main",
+      "choices": [
+        {
+          "label": "1× • Wii",
+          "set": {
+            "scale": "1"
+          }
+        },
+        {
+          "label": "2×",
+          "set": {
+            "scale": "2"
+          }
+        },
+        {
+          "label": "3×",
+          "set": {
+            "scale": "3"
+          }
+        },
+        {
+          "label": "4×",
+          "set": {
+            "scale": "4"
+          }
+        }
+      ],
+      "defaults": {
+        "scale": "3"
+      }
+    },
+    {
+      "id": "screen",
+      "label": "Affichage",
+      "group": "Vidéo",
+      "in": "main",
+      "choices": [
+        {
+          "label": "Automatique • plein écran en Big Picture",
+          "set": {
+            "screen": "auto"
+          }
+        },
+        {
+          "label": "Fenêtre",
+          "set": {
+            "screen": "window"
+          }
+        },
+        {
+          "label": "Plein écran",
+          "set": {
+            "screen": "fullscreen"
+          }
+        }
+      ],
+      "defaults": {
+        "screen": "auto"
+      }
+    },
+    {
+      "id": "present",
+      "label": "Synchronisation",
+      "group": "Vidéo",
+      "in": "main",
+      "choices": [
+        {
+          "label": "Verticale",
+          "set": {
+            "present": "fifo"
+          }
+        },
+        {
+          "label": "Faible latence",
+          "set": {
+            "present": "mailbox"
+          }
+        },
+        {
+          "label": "Immédiate",
+          "set": {
+            "present": "immediate"
+          }
+        }
+      ],
+      "defaults": {
+        "present": "fifo"
+      }
+    },
+    {
+      "id": "icons",
+      "label": "Icônes de manette",
+      "group": "Commandes",
+      "in": "main",
+      "choices": [
+        {
+          "label": "Détection automatique",
+          "set": {
+            "icons": "auto"
+          }
+        },
+        {
+          "label": "Xbox",
+          "set": {
+            "icons": "xbox"
+          }
+        },
+        {
+          "label": "PlayStation",
+          "set": {
+            "icons": "ps"
+          }
+        },
+        {
+          "label": "Wii",
+          "set": {
+            "icons": "wii"
+          }
+        }
+      ],
+      "defaults": {
+        "icons": "auto"
+      }
+    }
+  ]
+}
