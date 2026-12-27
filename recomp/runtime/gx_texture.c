@@ -247,9 +247,12 @@ DecodedTexture gx_decode_texture(int map, TextureMemo *memo) {
   if((width==256 && ((height==128 && format==FORMAT_C8)||(height==256 && format==FORMAT_C4))) || (width==512 && height==512 && format==FORMAT_C4)){
     pad=style();
     if(pad){
+      // Check the full texture identity before scanning a cached atlas again.
+      identity^=(uint64_t)pad<<52;
+      if (memo && memo->key == identity) return texture;
       unsigned id=identify(source);
       kind=width==512?(id==0x65985b1eu?3:0):(id==0x5f7950c7u?1:id==0xea44dcd1u?2:0);
-      if(kind)identity^=(uint64_t)pad<<52;
+
     }
   }
   if (memo && memo->key == identity) return texture;

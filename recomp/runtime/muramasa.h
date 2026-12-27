@@ -28,7 +28,8 @@ static void icon(unsigned char *dst,int cx,int cy,int r,int a,int b,int mono){
   unsigned char *p=dst+4*((cy+y)*(mono==2?512:256)+cx+x);
   int d=(2*x+1)*(2*x+1)+(2*y+1)*(2*y+1);
   if(d>4*r*r){memset(p,0,4);continue;}
-  int u=x+(b<0?5*scale/2:5),v=y+7*scale/2;
+  int u=x+(b<0?5*scale/2:6),v=y+7*scale/2;
+  if(b>=0 && u>=5)u=u==5?-1:u-1;
   int k=b>=0 && u>=5?b:a;
   int col=b<0?u/scale:u%5;
   int ink=u>=0 && u<5*scale && v>=0 && v<7*scale && (glyph[k][v/scale]&(16>>col));
@@ -52,7 +53,7 @@ static void prompts(unsigned char *dst,int kind,int pad){
  // Only remove the separate pressed-state lettering for replaced keys.
  static const int overlays[][4]={
  {152,1,161,13},{163,1,172,11},{131,25,141,38},{153,25,162,35},
- {119,47,131,59},{135,69,144,82},{133,89,142,102},{134,109,143,121},
+ {119,47,131,59},{135,69,144,82},{146,69,156,79},{133,89,142,102},{134,109,143,121},
  {121,1,137,10},{133,47,143,59},{155,47,163,58},{158,69,166,80},{145,109,162,121}
  };
  for(unsigned k=0;k<sizeof overlays/sizeof *overlays;k++){

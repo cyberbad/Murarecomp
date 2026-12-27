@@ -16,8 +16,9 @@ subprocess.run([sys.executable,build/'recomp/translate/build_file.py',base],chec
 subprocess.run(['ninja','-j','6','wii-recomp.exe'],cwd=base,check=True)
 shutil.copy2(base/'wii-recomp.exe',out)
 for f in (kit/'play').glob('*.dll'):shutil.copy2(f,out)
-for name in ['prepare.py','LICENSE','CREDITS.md','README.md','recomplauncher.json']:
+for name in ['prepare.py','LICENSE','CREDITS.md','README.md','README.fr.md','BUILD.md','recomplauncher.json']:
     shutil.copy2(src/name,out)
+shutil.copytree(src/'assets',out/'assets')
 shutil.copytree(kit/'clang64/share/licenses',out/'licenses/msys2')
 shutil.copytree(kit/'dolphin/Licenses',out/'licenses/dolphin')
 shutil.copy2(kit/'dolphin/COPYING',out/'licenses/Dolphin-COPYING')

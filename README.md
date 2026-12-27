@@ -1,35 +1,46 @@
+![Murarecomp](assets/banner.png)
+
 # Murarecomp
 
-**Recompilation expérimentale pour Windows x64** · Wii Europe `RSFP99` · Vulkan
+[Français](README.fr.md) · [Build guide](BUILD.md) · [RecompLauncher manifest](recomplauncher.json)
 
-Murarecomp adapte [wii-recomp](https://github.com/Zontex/wii-recomp) à *Muramasa: The Demon Blade*. La première préparation compile le jeu sur ton PC à partir de ta propre copie européenne. Les lancements suivants réutilisent cette compilation.
+Murarecomp adapts [wii-recomp](https://github.com/Zontex/wii-recomp) to *Muramasa: The Demon Blade* on Windows x64. It compiles your European Wii disc image locally on first use and reuses the result on subsequent launches.
 
-**Ce dépôt contient les sources.** Aucun jeu, disque ou fichier de sauvegarde n’est fourni. La publication sur RecompLauncher est en préparation.
+**0.1.0 preview** · Source available. Windows packaging and RecompLauncher catalog submission are in progress. No game files are included.
 
-## Premier lancement
+## Getting started
 
-1. Prépare un dossier Windows en suivant [le guide de compilation](BUILD.md).
-2. Dans RecompLauncher, active les outils développeur et ajoute ce dossier comme build local. Le [manifeste](recomplauncher.json) doit se trouver à côté de `wii-recomp.exe`.
-3. Sélectionne ta copie RVZ européenne et laisse la compilation se terminer. Prévois au moins 5 Go libres, un processeur x86-64-v3 et un pilote Vulkan.
+You need a Vulkan driver, an x86-64-v3 CPU, at least 5 GB of free space and your own European disc image (RSFP99). French is the default game language. RVZ has been tested. ISO, GCZ and single-file WBFS support is experimental.
 
-Pour lancer le jeu sans RecompLauncher, suis les [commandes de test](BUILD.md#local-smoke-test).
+1. [Build the Windows folder](BUILD.md) or open your extracted test folder.
+2. Open PowerShell in that folder and run the commands below, replacing the example path with your own RVZ path.
+3. On later launches, open `wii-recomp.exe` directly.
 
-## Réglages et commandes
+~~~powershell
+.\wii-recomp.exe --prepare "--game=D:\Games\Muramasa.rvz"
+if ($LASTEXITCODE -eq 0) { .\wii-recomp.exe --play }
+~~~
 
-| Fonction | Réglage |
+Keep `recompdata` private. It contains a local disc copy, compiled game data, logs and saves.
+
+## Controls and display
+
+| Option | Details |
 | --- | --- |
-| Résolution interne | 1× à 4×, avec 3× par défaut. Les illustrations gardent leur définition d’origine. |
-| Affichage | Fenêtre, plein écran ou automatique selon le mode Big Picture. F11 pour basculer. |
-| Icônes | Automatiques, Xbox, PlayStation ou Wii |
-| Valider / Annuler | Xbox B / A · PlayStation cercle / croix |
-| Quitter | Maintenir L3 et R3 pendant deux secondes, en dehors d’une sauvegarde |
+| Internal resolution | 1× to 4×, default 3×. Original sprites retain their source detail. |
+| Window | F11 toggles fullscreen. Auto selects fullscreen in Big Picture. |
+| Prompts | Auto, Xbox, PlayStation or original Wii |
+| Confirm / Back | Xbox B / A, PlayStation Circle / Cross |
+| Quit | Hold both stick buttons for two seconds outside save operations. |
 
-## État des tests
+With RecompLauncher developer tools enabled, add the folder containing the executable and manifest as a local build. The manifest exposes resolution, screen mode, presentation timing and button prompts.
 
-La préparation du RVZ européen et le démarrage en fenêtre et en plein écran ont été testés en ligne de commande. L’intégration via l’interface de RecompLauncher et les indications de touches en jeu restent à vérifier. Les formats ISO, GCZ et WBFS monofichier sont expérimentaux.
+## Test status
 
-Le dossier `recompdata` contient les réglages, les sauvegardes et une copie du disque. Garde-le privé. Pour signaler un problème, indique ta configuration et les étapes pour le reproduire, sans joindre de données du jeu.
+The European RVZ was compiled locally. Desktop and Big Picture startup were tested via the command line. The manifest passes the 0.95 beta 2 schema and the newer schema used in development. Full launcher setup, physical controller coverage and the animated Examine prompt still need in-game verification.
 
-## Crédits
+To report a bug, include your GPU, driver, scale, controller and steps to reproduce it. Please leave disc images, saves and personal paths out of reports.
 
-Projet indépendant, sans affiliation avec les éditeurs. Voir la [licence GPL-3.0-or-later](LICENSE) et les [crédits des contributeurs et dépendances](CREDITS.md).
+## Credits
+
+Based on [wii-recomp](https://github.com/Zontex/wii-recomp). See [GPL-3.0-or-later](LICENSE) and [third-party credits](CREDITS.md). This independent project is unaffiliated with the original publishers. AI tools assisted with code, documentation and original project artwork.
