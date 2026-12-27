@@ -6,6 +6,8 @@ kit,build,out=map(lambda s:Path(s).resolve(),sys.argv[1:4])
 if build.exists() or out.exists():raise SystemExit("Use two new, empty paths")
 build.mkdir(parents=True)
 out.mkdir(parents=True)
+from build_gui import build_gui
+build_gui(out)
 for parent in [build,out]:
     shutil.copytree(kit/'py',parent/'py')
 shutil.copytree(src/'recomp',build/'recomp',ignore=shutil.ignore_patterns('__pycache__','*.pyc','build','build-*'))

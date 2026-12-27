@@ -8,9 +8,11 @@ Murarecomp adapte [wii-recomp](https://github.com/Zontex/wii-recomp) à *Muramas
 
 ## Premier lancement
 
-1. [Télécharge la version Windows](https://github.com/cyberbad/Murarecomp/releases/tag/v0.1.1) et extrais le ZIP dans un dossier accessible en écriture. Prévois 5 Go libres, un processeur x86-64-v3 et un pilote Vulkan.
-2. Ouvre PowerShell dans ce dossier et adapte le chemin du disque dans la commande ci-dessous.
-3. Après la compilation, ouvre directement `wii-recomp.exe` pour les prochaines parties.
+1. [Télécharge la version Windows](https://github.com/cyberbad/Murarecomp/releases/tag/v0.1.2) et extrais le ZIP dans un dossier accessible en écriture. Prévois 5 Go libres, un processeur x86-64-v3 et un pilote Vulkan.
+2. Ouvre **Murarecomp.exe**. Clique sur **Choisir un RVZ** ou dépose ta copie européenne dans la fenêtre. Attends que « Jeu prêt » apparaisse.
+3. Choisis tes réglages puis clique sur **Jouer**. Le lanceur réapparaît à la fermeture du jeu. Il utilise .NET Framework 4.8.
+
+RecompLauncher utilise directement `wii-recomp.exe`. Pour une installation en ligne de commande, adapte le chemin dans cet exemple.
 
 ~~~powershell
 .\wii-recomp.exe --prepare "--game=D:\Jeux\Muramasa.rvz"

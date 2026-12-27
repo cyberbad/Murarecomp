@@ -1,6 +1,6 @@
-# Windows v0.1.1 source and licence directory
+# Windows v0.1.2 source and licence directory
 
-[Source for this release](https://github.com/cyberbad/Murarecomp/tree/v0.1.1) includes the Windows changes, controller handling, build scripts and local preparation tool. See BUILD.md, LICENSE and CREDITS.md. Keep the licence files with redistributed copies.
+[Source for this release](https://github.com/cyberbad/Murarecomp/tree/v0.1.2) includes the Windows changes, controller handling, build scripts and local preparation tool. See BUILD.md, LICENSE and CREDITS.md. Keep the licence files with redistributed copies.
 
 ## Extraction
 

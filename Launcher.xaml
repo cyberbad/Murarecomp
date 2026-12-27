@@ -1,0 +1,69 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Murarecomp   •   Windows x64" Width="744" SizeToContent="Height" WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize" Background="#091728" Foreground="#FFF1D8" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True" AllowDrop="True">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="#21344B"/><Setter Property="Foreground" Value="#FCF2DF"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Height" Value="45"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="box" Background="{TemplateBinding Background}" CornerRadius="7" BorderThickness="1" BorderBrush="#22FFFFFF"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="#FFE4B2"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="White"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value=".72"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".42"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ComboBoxItem">
+   <Setter Property="Foreground" Value="#F8EEDC"/><Setter Property="Padding" Value="12,7"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem">
+    <Border x:Name="row" Background="#192C43" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter TargetName="row" Property="Background" Value="#334962"/></Trigger><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="row" Property="Background" Value="#405775"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ComboBox">
+   <Setter Property="Height" Value="39"/><Setter Property="Foreground" Value="#FFF2DC"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox">
+    <Grid>
+     <ToggleButton Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen,RelativeSource={RelativeSource TemplatedParent},Mode=TwoWay}">
+      <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border x:Name="bg" Background="#172B42" BorderBrush="#354860" BorderThickness="1" CornerRadius="6"><Path HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,15,0" Stroke="#F3C485" StrokeThickness="1.6" Data="M0,0 L5,5 L10,0"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="BorderBrush" Value="#EAB46F"/></Trigger></ControlTemplate.Triggers></ControlTemplate></ToggleButton.Template>
+     </ToggleButton>
+     <ContentPresenter Margin="13,0,35,0" VerticalAlignment="Center" IsHitTestVisible="False" Content="{TemplateBinding SelectionBoxItem}"/>
+     <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False">
+      <Border Background="#192C43" BorderBrush="#465D77" BorderThickness="1" MinWidth="{Binding ActualWidth,RelativeSource={RelativeSource TemplatedParent}}"><StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained"/></Border>
+     </Popup>
+    </Grid>
+    <ControlTemplate.Triggers><Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter Property="Foreground" Value="#FFD396"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="hint" TargetType="TextBlock"><Setter Property="Foreground" Value="#A7BDD3"/><Setter Property="FontSize" Value="12"/></Style>
+ </Window.Resources>
+ <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+ <StackPanel>
+  <Image Name="Banner" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+  <Border Height="2" Background="#EF5334"/>
+  <StackPanel Margin="28,17,28,21">
+   <DockPanel>
+    <TextBlock DockPanel.Dock="Right" Text="Wii    /    Europe    /    RSFP99" Style="{StaticResource hint}" VerticalAlignment="Center"/>
+    <Ellipse Name="Dot" Width="8" Height="8" Fill="#F7BD72" Margin="0,0,9,0"/>
+    <TextBlock Name="State" FontWeight="SemiBold" FontSize="15"/>
+   </DockPanel>
+   <TextBlock Name="Note" Margin="17,3,0,0" TextWrapping="Wrap" Foreground="#B6C7D8" FontSize="13"/>
+   <ProgressBar Name="Progress" Margin="0,10,0,0" Height="5" Maximum="1" BorderThickness="0" Foreground="#FFBD72" Background="#27394D" Visibility="Collapsed"/>
+   <Border Height="1" Background="#26394F" Margin="0,16,0,14"/>
+   <Grid Name="Options">
+    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="18"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <Grid.RowDefinitions><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+    <StackPanel><TextBlock Text="Résolution interne" Margin="0,0,0,7"/><ComboBox Name="Scale" AutomationProperties.Name="Résolution interne"/></StackPanel>
+    <StackPanel Grid.Column="2"><TextBlock Text="Icônes de manette" Margin="0,0,0,7"/><ComboBox Name="Pad" AutomationProperties.Name="Icônes de manette"/></StackPanel>
+    <StackPanel Grid.Row="1" Margin="0,13,0,0"><TextBlock Text="Synchronisation" Margin="0,0,0,7"/><ComboBox Name="Sync" AutomationProperties.Name="Synchronisation"/></StackPanel>
+    <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,13,0,0"><TextBlock Text="Affichage au démarrage" Margin="0,0,0,7"/><ComboBox Name="Screen" AutomationProperties.Name="Affichage au démarrage"/></StackPanel>
+   </Grid>
+   <Grid Margin="0,22,0,17"><Grid.ColumnDefinitions><ColumnDefinition Width="1.3*"/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <Button Name="Play" Background="#F8BE73" Foreground="#102036" FontSize="16" Margin="0,0,10,0">▶   Jouer</Button>
+    <Button Name="Choose" Grid.Column="1" Margin="0,0,10,0">Choisir un RVZ…</Button>
+    <Button Name="Folder" Grid.Column="2">Dossier du jeu</Button>
+   </Grid>
+   <DockPanel><TextBlock DockPanel.Dock="Right" Text="v0.1.2" Style="{StaticResource hint}"/><TextBlock Style="{StaticResource hint}" Text="F10   Icônes        F11   Plein écran        L3 + R3   Maintenir 5 s pour quitter"/></DockPanel>
+  </StackPanel>
+ </StackPanel>
+ </ScrollViewer>
+</Window>
