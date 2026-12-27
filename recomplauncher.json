@@ -50,8 +50,7 @@
       "--play",
       "--data",
       "{data}"
-    ],
-    "opens": "game"
+    ]
   },
   "config": [
     {
