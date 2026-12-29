@@ -224,7 +224,7 @@ int main(int count, char **arguments) {
     if(!realpath(arguments[0],full)||_chdir(dirname(full)))return 1;
     if(count>1&&!strcmp(arguments[1],"--prepare"))return mura_prepare(count,arguments);
     mura_play(count==4&&!strcmp(arguments[2],"--data")?arguments[3]:getenv("RECOMPLAUNCHER_DATA"));
-    launch[0]=arguments[0];launch[1]="game/RSFP99.wrd";arguments=launch;count=2;
+    launch[0]=arguments[0];launch[1]=mura_disc;arguments=launch;count=2;
   }
 #endif
   // On the Mac, submitting can wait up to a second for the window to free a picture.
@@ -270,6 +270,10 @@ int main(int count, char **arguments) {
   audio_start();
   files_start(count > 2 ? arguments[2] : count == 2 ? default_storage() : 0);
   system_files_make();
+#ifdef _WIN32
+  if (mura_disc && !files_system_setting_set("IPL.LNG", mura_language))
+    fprintf(stderr, "Unable to update Wii language in SYSCONF\n");
+#endif
   console_settings_make((char)boot.header[3]);
   if (!gamecube_mode) files_make_title_folders((uint64_t)title->title_high << 32 | title->title_low);  // Wii storage, which a GameCube game never uses.
   pthread_attr_t attributes;

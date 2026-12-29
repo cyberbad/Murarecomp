@@ -6,7 +6,7 @@
     {
       "id": "game",
       "role": "game",
-      "label": "Muramasa: The Demon Blade (Wii, Europe, RSFP99)",
+      "label": "Muramasa / Oboro Muramasa (Wii, EU / US / JP)",
       "formats": [
         {
           "type": "file",
@@ -20,7 +20,9 @@
       ],
       "check": {
         "ids": [
-          "RSFP99"
+          "RSFP99",
+          "RSFE7U",
+          "RSFJ99"
         ]
       }
     }
@@ -35,10 +37,9 @@
       "{data}",
       "--game={input:game}"
     ],
-    "label": "Préparation de Murarecomp",
+    "label": "Murarecomp · Wii",
     "keeps_copy": true,
     "done": [
-      "{data}/game/RSFP99.wrd",
       "{data}/game/build.txt"
     ]
   },
@@ -62,10 +63,11 @@
         }
       ],
       "new": {
-        "scale": "3",
+        "scale": "2",
         "screen": "auto",
         "icons": "auto",
-        "present": "fifo"
+        "present": "fifo",
+        "language": "auto"
       }
     }
   ],
@@ -87,59 +89,65 @@
   "settings": [
     {
       "id": "scale",
-      "label": "Résolution interne",
-      "group": "Vidéo",
+      "label": "RÃƒÂ©solution interne",
+      "group": "VidÃƒÂ©o",
       "in": "main",
       "choices": [
         {
-          "label": "1× • Wii",
+          "label": "1Ãƒâ€” Ã¢â‚¬Â¢ Wii",
           "set": {
             "scale": "1"
           }
         },
         {
-          "label": "2×",
+          "label": "1.5Ã— â€¢ 960 Ã— 684",
+          "set": {
+            "scale": "1.5"
+          }
+        },
+        {
+          "label": "2Ãƒâ€”",
           "set": {
             "scale": "2"
           }
         },
         {
-          "label": "3×",
+          "label": "3Ãƒâ€”",
           "set": {
             "scale": "3"
           }
         },
         {
-          "label": "4×",
+          "label": "4Ãƒâ€”",
           "set": {
             "scale": "4"
           }
         }
       ],
       "defaults": {
-        "scale": "3"
+        "scale": "2"
       }
     },
     {
       "id": "screen",
       "label": "Affichage",
-      "group": "Vidéo",
+      "group": "VidÃƒÂ©o",
       "in": "main",
       "choices": [
         {
-          "label": "Automatique • plein écran en Big Picture",
+          "label": "Automatique Ã¢â‚¬Â¢ plein ÃƒÂ©cran en Big Picture",
           "set": {
             "screen": "auto"
           }
         },
         {
-          "label": "Fenêtre",
+          "label": "FenÃƒÂªtre",
           "set": {
             "screen": "window"
           }
         },
         {
-          "label": "Plein écran",
+          "label": "Plein ÃƒÂ©cran",
           "set": {
             "screen": "fullscreen"
           }
@@ -152,7 +160,7 @@
     {
       "id": "present",
       "label": "Synchronisation",
-      "group": "Vidéo",
+      "group": "VidÃƒÂ©o",
       "in": "main",
       "choices": [
         {
@@ -168,7 +176,7 @@
           }
         },
         {
-          "label": "Immédiate",
+          "label": "ImmÃƒÂ©diate",
           "set": {
             "present": "immediate"
           }
@@ -180,12 +188,12 @@
     },
     {
       "id": "icons",
-      "label": "Icônes de manette",
+      "label": "IcÃƒÂ´nes de manette",
       "group": "Commandes",
       "in": "main",
       "choices": [
         {
-          "label": "Détection automatique",
+          "label": "DÃƒÂ©tection automatique",
           "set": {
             "icons": "auto"
           }
@@ -211,6 +219,53 @@
       ],
       "defaults": {
         "icons": "auto"
+      }
+    },
+    {
+      "id": "language",
+      "label": "Game language / Langue du jeu",
+      "group": "Wii",
+      "in": "main",
+      "choices": [
+        {
+          "label": "Auto Â· Windows",
+          "set": {
+            "language": "auto"
+          }
+        },
+        {
+          "label": "English",
+          "set": {
+            "language": "en"
+          }
+        },
+        {
+          "label": "Deutsch",
+          "set": {
+            "language": "de"
+          }
+        },
+        {
+          "label": "FranÃ§ais",
+          "set": {
+            "language": "fr"
+          }
+        },
+        {
+          "label": "EspaÃ±ol",
+          "set": {
+            "language": "es"
+          }
+        },
+        {
+          "label": "Italiano",
+          "set": {
+            "language": "it"
+          }
+        }
+      ],
+      "defaults": {
+        "language": "auto"
       }
     }
   ]

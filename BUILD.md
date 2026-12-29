@@ -1,6 +1,6 @@
 # Murarecomp for Windows
 
-The optional standalone French WPF interface is built by build_gui.py with the Windows .NET Framework 4.8 C# compiler. Keep Launcher.xaml and Launcher.cs beside that script. The Murarecomp.exe launcher accepts --data with a custom data directory. RecompLauncher calls wii-recomp.exe directly.
+The optional standalone multilingual WPF interface is built by build_gui.py with the Windows .NET Framework 4.8 C# compiler. Keep Strings.txt, Launcher.xaml and Launcher.cs beside that script. The Murarecomp.exe launcher accepts --data with a custom data directory. RecompLauncher calls wii-recomp.exe directly.
 
 This is the Windows x64 Muramasa adaptation of [Zontex/wii-recomp](https://github.com/Zontex/wii-recomp). GPL-3.0-or-later. See CREDITS.md for the origins of the four free replacement font and DSP files in recomp/runtime/data. Preserve the licence notices. The setup program operates offline.
 

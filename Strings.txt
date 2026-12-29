@@ -1,0 +1,35 @@
+key|en|fr|de|es|it|ja
+Scale|Internal resolution|Résolution interne|Interne Auflösung|Resolución interna|Risoluzione interna|内部解像度
+Pad|Controller icons|Icônes de manette|Tastensymbole|Iconos del mando|Icone del controller|ボタン表示
+Sync|Synchronization|Synchronisation|Synchronisierung|Sincronización|Sincronizzazione|同期
+Screen|Display at startup|Affichage au démarrage|Anzeige beim Start|Pantalla al iniciar|Schermo all’avvio|起動時の表示
+Lang|Game language|Langue du jeu|Spielsprache|Idioma del juego|Lingua del gioco|ゲームの言語
+Tip|High GPU usage? Try 1× or 1.5× with VSync.|GPU très sollicité ? Essaie 1× ou 1,5× avec la synchro verticale.|Hohe GPU-Last? Versuche 1× oder 1,5× mit VSync.|¿Uso alto de GPU? Prueba 1× o 1,5× con sincronización vertical.|GPU sotto sforzo? Prova 1× o 1,5× con VSync.|GPU負荷が高い場合は、垂直同期を有効にして1倍か1.5倍をお試しください。
+Auto|Automatic|Automatique|Automatisch|Automático|Automatico|自動
+Vertical|VSync|Verticale|VSync|Vertical|Verticale|垂直同期
+Mailbox|Low latency (Mailbox)|Faible latence (Mailbox)|Geringe Latenz (Mailbox)|Baja latencia (Mailbox)|Bassa latenza (Mailbox)|低遅延 (Mailbox)
+Now|Immediate|Immédiate|Sofort|Inmediata|Immediata|即時
+Window|Windowed|Fenêtre|Fenster|Ventana|Finestra|ウィンドウ
+Full|Fullscreen|Plein écran|Vollbild|Pantalla completa|Schermo intero|フルスクリーン
+Play|Play|Jouer|Spielen|Jugar|Gioca|プレイ
+Choose|Choose RVZ…|Choisir un RVZ…|RVZ auswählen…|Elegir RVZ…|Scegli RVZ…|RVZを選択…
+Folder|Game folder|Dossier du jeu|Spielordner|Carpeta del juego|Cartella del gioco|ゲームフォルダー
+Keys|F10   Icons     F11   Fullscreen     L3 + R3   Hold 5 s to quit|F10   Icônes     F11   Plein écran     L3 + R3   Maintenir 5 s pour quitter|F10   Symbole     F11   Vollbild     L3 + R3   Zum Beenden 5 s halten|F10   Iconos     F11   Pantalla completa     L3 + R3   Mantén 5 s para salir|F10   Icone     F11   Schermo intero     L3 + R3   Tieni premuto 5 s per uscire|F10   ボタン表示     F11   全画面     L3 + R3   5秒長押しで終了
+Ready|Ready to play|Jeu prêt|Spiel bereit|Juego listo|Gioco pronto|プレイできます
+First|First setup|Première installation|Ersteinrichtung|Configuración inicial|Prima configurazione|初期設定
+Hint|Examine and confirm with B on Xbox or ○ on PlayStation.|Examiner et valider avec B sur Xbox ou ○ sur PlayStation.|Untersuchen und bestätigen mit B auf Xbox oder ○ auf PlayStation.|Usa B en Xbox o ○ en PlayStation para examinar y confirmar.|Usa B su Xbox o ○ su PlayStation per esaminare e confermare.|調べる・決定はXboxのBかPlayStationの○です。
+Drop|Drop your RVZ here or choose a file. Allow 5 GB of free space.|Glisse ton RVZ ici ou choisis un fichier. Prévois 5 Go libres.|RVZ hier ablegen oder Datei auswählen. 5 GB freier Speicher nötig.|Arrastra aquí tu RVZ o elige un archivo. Necesitas 5 GB libres.|Trascina qui il tuo RVZ o scegli un file. Servono 5 GB liberi.|RVZをドロップするか選択してください。空き容量が5 GB必要です。
+Preparing|Preparing|Préparation|Vorbereitung|Preparación|Preparazione|準備中
+Unpack|Unpacking tools…|Décompression des outils…|Werkzeuge werden entpackt…|Descomprimiendo herramientas…|Estrazione strumenti…|ツールを展開中…
+Read|Reading disc…|Lecture du disque…|Disc wird gelesen…|Leyendo disco…|Lettura disco…|ディスクを読み込み中…
+Translate|Translating PowerPC code…|Traduction du code PowerPC…|PowerPC-Code wird übersetzt…|Traduciendo código PowerPC…|Traduzione codice PowerPC…|PowerPCコードを変換中…
+Compile|Compiling game…|Compilation du jeu…|Spiel wird kompiliert…|Compilando juego…|Compilazione del gioco…|コンパイル中…
+Pack|Building Windows version…|Assemblage de la version Windows…|Windows-Version wird erstellt…|Creando versión de Windows…|Creazione versione Windows…|Windows版を作成中…
+Invalid|Unsupported file|Fichier incompatible|Datei nicht unterstützt|Archivo incompatible|File non supportato|未対応のファイル
+Region|Choose a supported Muramasa RVZ (RSFP99 / RSFE7U / RSFJ99)|Choisis un RVZ Muramasa compatible (RSFP99 / RSFE7U / RSFJ99)|Unterstützte Muramasa-RVZ auswählen (RSFP99 / RSFE7U / RSFJ99)|Elige un RVZ de Muramasa compatible (RSFP99 / RSFE7U / RSFJ99)|Scegli un RVZ di Muramasa compatibile (RSFP99 / RSFE7U / RSFJ99)|対応する村正のRVZを選択してください (RSFP99 / RSFE7U / RSFJ99)
+Replace|Rebuild from this RVZ? Saves will be kept.|Recompiler avec ce RVZ ? Tes sauvegardes seront conservées.|Aus dieser RVZ neu erstellen? Spielstände bleiben erhalten.|¿Recompilar con este RVZ? Se conservarán las partidas.|Ricompilare da questo RVZ? I salvataggi verranno conservati.|このRVZで再構築しますか？セーブデータは保持されます。
+Verify|Checking disc|Vérification du disque|Disc wird geprüft|Verificando disco|Verifica del disco|ディスクを確認中
+Wait|Keep this window open during setup.|Garde la fenêtre ouverte pendant la compilation.|Dieses Fenster während der Einrichtung geöffnet lassen.|Mantén esta ventana abierta durante la instalación.|Lascia aperta la finestra durante l’installazione.|セットアップ中はウィンドウを閉じないでください。
+Log|See log|Consulte le journal|Siehe Protokoll|Consulta el registro|Consulta il registro|ログを確認してください
+Error|Launch failed|Échec du lancement|Start fehlgeschlagen|Error al iniciar|Avvio non riuscito|起動できません
+FolderError|Cannot open folder|Dossier inaccessible|Ordner nicht verfügbar|Carpeta inaccesible|Cartella non accessibile|フォルダーを開けません

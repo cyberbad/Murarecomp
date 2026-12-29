@@ -17,23 +17,75 @@ class Launcher {
  static Window window;
  static bool busy;
  static T Get<T>(string n) where T:class {return (T)window.FindName(n);}
- static string[] names={"Scale","Pad","Sync","Screen"};
- static string[] keys={"scale","icons","present","screen"};
- static string[][] values={new[]{"1","2","3","4"},new[]{"auto","xbox","ps","wii"},new[]{"fifo","mailbox","immediate"},new[]{"auto","window","fullscreen"}};
- static string[][] labels={new[]{"1×   Originale","2×   1 280 × 912","3×   1 920 × 1 368","4×   2 560 × 1 824"},new[]{"Détection automatique","Xbox","PlayStation","Wii d’origine"},new[]{"Verticale","Faible latence (Mailbox)","Immédiate"},new[]{"Auto · plein écran en Big Picture","Fenêtre","Plein écran"}};
- static bool Ready(){return File.Exists(Path.Combine(data,@"game\build.txt")) && File.Exists(Path.Combine(data,@"game\RSFP99.wrd"));}
+ static string[] names={"Scale","Pad","Sync","Screen","Lang"};
+ static string[] keys={"scale","icons","present","screen","language"};
+ static string[][] values={new[]{"1","1.5","2","3","4"},new[]{"auto","xbox","ps","wii"},new[]{"fifo","mailbox","immediate"},new[]{"auto","window","fullscreen"},new[]{"auto","en","de","fr","es","it"}};
+ static Dictionary<string,string> strings=new Dictionary<string,string>();
+ static string T(string key){return strings[key];}
+ static string[][] Localize(string code){
+  strings.Clear();
+  using(var reader=new StreamReader(Assembly.GetExecutingAssembly().GetManifestResourceStream("Strings.txt"))){
+   string[] langs=reader.ReadLine().Split('|');
+   int col=Math.Max(1,Array.IndexOf(langs,code));
+   string row;
+   while((row=reader.ReadLine())!=null){
+    if(row.Length==0)continue;
+    var fields=row.Split('|');
+    if(fields.Length!=langs.Length)throw new InvalidDataException(fields[0]);
+    strings.Add(fields[0],fields[col]);
+   }
+  }
+  foreach(string n in names){
+   Get<TextBlock>(n+"Title").Text=T(n);
+   System.Windows.Automation.AutomationProperties.SetName(Get<ComboBox>(n),T(n));
+  }
+  foreach(string n in new[]{"Tip","Keys"})Get<TextBlock>(n).Text=T(n);
+  foreach(string n in new[]{"Play","Choose","Folder"})Get<Button>(n).Content=(n=="Play"?"▶   ":"")+T(n);
+  string[] games={T("Auto"),"English","Deutsch","Français","Español","Italiano"};
+  int selected=Array.IndexOf(values[4],code);
+  games[0]+=" · "+games[Math.Max(1,selected)];
+  return new[]{
+    new[]{"1×   640 × 456",((code=="en"||code=="ja")?"1.5":"1,5")+"×   960 × 684","2×   1 280 × 912","3×   1 920 × 1 368","4×   2 560 × 1 824"},
+    new[]{T("Auto"),"Xbox","PlayStation","Wii"},
+    new[]{T("Vertical"),T("Mailbox"),T("Now")},
+    new[]{T("Auto")+" · Big Picture",T("Window"),T("Full")},games};
+ }
+ static string Disc(){
+  try{
+   var dir=Path.Combine(data,"game");
+   var stamp=Path.Combine(dir,"build.txt");
+   if(!File.Exists(stamp))return "";
+   var fields=File.ReadAllText(stamp).Trim().Split(' ');
+   long size;
+   if(fields.Length!=3||!long.TryParse(fields[2],out size)||size<=0)return "";
+   foreach(var id in new[]{"RSFP99","RSFE7U","RSFJ99"}){
+    if(fields[0]!=id.ToLowerInvariant()+"-win64-1")continue;
+    var file=new FileInfo(Path.Combine(dir,id+".wrd"));
+    if(file.Exists&&file.Length==size)return id;
+   }
+  }catch(IOException){}catch(UnauthorizedAccessException){}
+  return "";
+ }
+ static bool Ready(){return Disc()!="";}
  static void ShowState(string title,string note,bool ok){
   Get<TextBlock>("State").Text=title;
   Get<TextBlock>("Note").Text=note;
   Get<System.Windows.Shapes.Ellipse>("Dot").Fill=ok?Brushes.MediumAquamarine:Brushes.SandyBrown;
  }
  static void Refresh(){
-  bool ok=Ready();
+  string id=Disc();
+  bool ok=id!="";
+  bool fixedLanguage=id=="RSFE7U"||id=="RSFJ99";
+  Get<TextBlock>("Edition").Text="Wii    /    "+(ok?(id=="RSFP99"?"EU":id=="RSFE7U"?"US":"JP")+"    /    "+id:"EU   ·   US   ·   JP");
+  Get<ComboBox>("Lang").Visibility=fixedLanguage?Visibility.Collapsed:Visibility.Visible;
+  var lang=Get<TextBlock>("FixedLang");
+  lang.Visibility=fixedLanguage?Visibility.Visible:Visibility.Collapsed;
+  lang.Text=id=="RSFJ99"?"日本語":"English";
   Get<Button>("Play").IsEnabled=ok&&!busy;
   Get<Button>("Choose").IsEnabled=!busy;
   Get<Grid>("Options").IsEnabled=!busy;
   Get<ProgressBar>("Progress").Visibility=Visibility.Collapsed;
-  ShowState(ok?"Jeu prêt":"Première installation",ok?"Examiner et valider avec B sur Xbox ou ○ sur PlayStation.":"Glisse ta copie RVZ européenne ici ou clique sur « Choisir un RVZ ». Prévois 5 Go libres.",ok);
+  ShowState(ok?T("Ready"):T("First"),ok?T("Hint"):T("Drop"),ok);
  }
  static void Save(){
   Directory.CreateDirectory(data);
@@ -41,7 +93,7 @@ class Launcher {
   if(File.Exists(ini))foreach(string line in File.ReadAllLines(ini)){
     if(Array.IndexOf(keys,line.Split('=')[0].Trim())<0)lines.Add(line);
   }
-  for(int i=0;i<4;i++)lines.Add(keys[i]+" = "+values[i][Get<ComboBox>(names[i]).SelectedIndex]);
+  for(int i=0;i<keys.Length;i++)lines.Add(keys[i]+" = "+values[i][Get<ComboBox>(names[i]).SelectedIndex]);
   File.WriteAllLines(ini,lines,new UTF8Encoding(false));
  }
  static void Progress(string line){
@@ -52,7 +104,7 @@ class Launcher {
   window.Dispatcher.BeginInvoke(new Action(delegate{
    if(!busy)return;
    Get<ProgressBar>("Progress").Value=n;
-   ShowState("Préparation   "+Math.Round(n*100)+" %",n<.1?"Décompression des outils…":n<.22?"Lecture du disque européen…":n<.3?"Traduction du code PowerPC…":n<.92?"Compilation du jeu…":"Assemblage de la version Windows…",false);
+   ShowState(T("Preparing")+"   "+Math.Round(n*100)+" %",T(n<.1?"Unpack":n<.22?"Read":n<.3?"Translate":n<.92?"Compile":"Pack"),false);
   }));
  }
  static int Run(string path){
@@ -68,34 +120,35 @@ class Launcher {
   if(busy)return;
   bool setup=path!=null;
   if(setup&&(!File.Exists(path)||!path.EndsWith(".rvz",StringComparison.OrdinalIgnoreCase))){
-    ShowState("Fichier incompatible","Sélectionne un fichier RVZ européen (RSFP99).",false);return;
+    ShowState(T("Invalid"),T("Region"),false);return;
   }
-  if(setup&&Ready()&&MessageBox.Show(window,"Remplacer la compilation actuelle avec ce RVZ ? Les sauvegardes seront conservées.","Murarecomp",MessageBoxButton.YesNo,MessageBoxImage.Question)!=MessageBoxResult.Yes)return;
+  if(setup&&Ready()&&MessageBox.Show(window,T("Replace"),"Murarecomp",MessageBoxButton.YesNo,MessageBoxImage.Question)!=MessageBoxResult.Yes)return;
   string error=null;
   try{
    Save();busy=true;Refresh();
    if(setup){
-    ShowState("Vérification du disque","Garde la fenêtre ouverte pendant la compilation.",false);
+    ShowState(T("Verify"),T("Wait"),false);
     var bar=Get<ProgressBar>("Progress");bar.Value=0;bar.Visibility=Visibility.Visible;
    }else window.Hide();
    int code=await Task.Run(()=>Run(path));
-   if(code!=0)error=setup?(code==2?"Vérifie que ton RVZ correspond à la version européenne RSFP99.":"Consulte logs\\setup.log dans le dossier du jeu."):"Consulte logs\\run.log dans le dossier du jeu.";
+   if(code!=0)error=setup&&code==2?T("Region"):T("Log")+" · "+(setup?@"logs\setup.log":@"logs\run.log");
   }catch(Exception e){error=e.Message;}
   finally{
    busy=false;Refresh();if(!window.IsVisible){window.Show();window.Activate();}
-   if(error!=null)ShowState("Échec du lancement",error,false);
+   if(error!=null)ShowState(T("Error"),error,false);
   }
  }
  static void Init(string[] args){
   data=Path.GetFullPath(args.Length==2&&args[0]=="--data"?args[1]:Environment.GetEnvironmentVariable("RECOMPLAUNCHER_DATA")??Path.Combine(root,"recompdata"));
   ini=Path.Combine(data,"muramasa.ini");
   using(var st=Assembly.GetExecutingAssembly().GetManifestResourceStream("Launcher.xaml"))window=(Window)XamlReader.Load(st);
+  var labels=Localize(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName);
   window.MaxHeight=SystemParameters.WorkArea.Height;
   window.MaxWidth=SystemParameters.WorkArea.Width;
   Get<Image>("Banner").Source=new BitmapImage(new Uri(Path.Combine(root,"assets/banner.png")));
   window.Icon=BitmapFrame.Create(new Uri(Path.Combine(root,"assets/logo.png")));
   string[] lines=File.Exists(ini)?File.ReadAllLines(ini):new string[0];
-  for(int i=0;i<4;i++){
+  for(int i=0;i<keys.Length;i++){
    ComboBox c=Get<ComboBox>(names[i]);c.ItemsSource=labels[i];c.SelectedIndex=i==0?2:0;
    foreach(string line in lines){
     var a=line.Split('=');
@@ -105,10 +158,10 @@ class Launcher {
    }
   }
   Get<Button>("Choose").Click+=delegate{
-   var f=new Microsoft.Win32.OpenFileDialog{Filter="Disque européen Wii (*.rvz)|*.rvz",Title="Choisir ta copie de Muramasa"};
+   var f=new Microsoft.Win32.OpenFileDialog{Filter="Wii EU / US / JP (*.rvz)|*.rvz",Title=T("Choose")};
    if(f.ShowDialog(window)==true)Start(f.FileName);
   };
-  Get<Button>("Folder").Click+=delegate{try{Directory.CreateDirectory(data);Process.Start("explorer.exe","\""+data+"\"");}catch(Exception e){ShowState("Dossier inaccessible",e.Message,false);}};
+  Get<Button>("Folder").Click+=delegate{try{Directory.CreateDirectory(data);Process.Start("explorer.exe","\""+data+"\"");}catch(Exception e){ShowState(T("FolderError"),e.Message,false);}};
   Get<Button>("Play").Click+=delegate{Start(null);};
   window.Drop+=(s,e)=>{var files=e.Data.GetData(DataFormats.FileDrop) as string[];if(files!=null&&files.Length==1)Start(files[0]);};
   window.Closing+=(s,e)=>{if(busy)e.Cancel=true;};

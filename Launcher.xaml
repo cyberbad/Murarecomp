@@ -42,7 +42,7 @@
   <Border Height="2" Background="#EF5334"/>
   <StackPanel Margin="28,17,28,21">
    <DockPanel>
-    <TextBlock DockPanel.Dock="Right" Text="Wii    /    Europe    /    RSFP99" Style="{StaticResource hint}" VerticalAlignment="Center"/>
+    <TextBlock DockPanel.Dock="Right" Name="Edition" Style="{StaticResource hint}" VerticalAlignment="Center"/>
     <Ellipse Name="Dot" Width="8" Height="8" Fill="#F7BD72" Margin="0,0,9,0"/>
     <TextBlock Name="State" FontWeight="SemiBold" FontSize="15"/>
    </DockPanel>
@@ -51,18 +51,20 @@
    <Border Height="1" Background="#26394F" Margin="0,16,0,14"/>
    <Grid Name="Options">
     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="18"/><ColumnDefinition/></Grid.ColumnDefinitions>
-    <Grid.RowDefinitions><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
-    <StackPanel><TextBlock Text="Résolution interne" Margin="0,0,0,7"/><ComboBox Name="Scale" AutomationProperties.Name="Résolution interne"/></StackPanel>
-    <StackPanel Grid.Column="2"><TextBlock Text="Icônes de manette" Margin="0,0,0,7"/><ComboBox Name="Pad" AutomationProperties.Name="Icônes de manette"/></StackPanel>
-    <StackPanel Grid.Row="1" Margin="0,13,0,0"><TextBlock Text="Synchronisation" Margin="0,0,0,7"/><ComboBox Name="Sync" AutomationProperties.Name="Synchronisation"/></StackPanel>
-    <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,13,0,0"><TextBlock Text="Affichage au démarrage" Margin="0,0,0,7"/><ComboBox Name="Screen" AutomationProperties.Name="Affichage au démarrage"/></StackPanel>
+    <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+    <StackPanel><TextBlock Name="ScaleTitle" Margin="0,0,0,7"/><ComboBox Name="Scale"/></StackPanel>
+    <StackPanel Grid.Column="2"><TextBlock Name="PadTitle" Margin="0,0,0,7"/><ComboBox Name="Pad"/></StackPanel>
+    <StackPanel Grid.Row="1" Margin="0,13,0,0"><TextBlock Name="SyncTitle" Margin="0,0,0,7"/><ComboBox Name="Sync"/></StackPanel>
+    <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,13,0,0"><TextBlock Name="ScreenTitle" Margin="0,0,0,7"/><ComboBox Name="Screen"/></StackPanel>
+    <StackPanel Grid.Row="2" Margin="0,13,0,0"><TextBlock Name="LangTitle" Margin="0,0,0,7"/><ComboBox Name="Lang"/><TextBlock Name="FixedLang" Margin="12,8" Foreground="#F8BE73"/></StackPanel>
+    <TextBlock Name="Tip" Grid.Row="2" Grid.Column="2" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,18,0,0" Style="{StaticResource hint}"/>
    </Grid>
    <Grid Margin="0,22,0,17"><Grid.ColumnDefinitions><ColumnDefinition Width="1.3*"/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
-    <Button Name="Play" Background="#F8BE73" Foreground="#102036" FontSize="16" Margin="0,0,10,0">▶   Jouer</Button>
-    <Button Name="Choose" Grid.Column="1" Margin="0,0,10,0">Choisir un RVZ…</Button>
-    <Button Name="Folder" Grid.Column="2">Dossier du jeu</Button>
+    <Button Name="Play" Background="#F8BE73" Foreground="#102036" FontSize="16" Margin="0,0,10,0"></Button>
+    <Button Name="Choose" Grid.Column="1" Margin="0,0,10,0"></Button>
+    <Button Name="Folder" Grid.Column="2"></Button>
    </Grid>
-   <DockPanel><TextBlock DockPanel.Dock="Right" Text="v0.1.2" Style="{StaticResource hint}"/><TextBlock Style="{StaticResource hint}" Text="F10   Icônes        F11   Plein écran        L3 + R3   Maintenir 5 s pour quitter"/></DockPanel>
+   <DockPanel><TextBlock DockPanel.Dock="Right" Text="v0.1.4" Style="{StaticResource hint}"/><TextBlock Style="{StaticResource hint}" Name="Keys" TextWrapping="Wrap"/></DockPanel>
   </StackPanel>
  </StackPanel>
  </ScrollViewer>

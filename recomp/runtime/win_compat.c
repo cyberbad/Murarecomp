@@ -2,6 +2,15 @@
 // win/sys/mman.h), and the fixed memory that holds the processor state there (cpu.h).
 #ifdef _WIN32
 #include <windows.h>
+int mura_windows_language(void) {
+  switch (PRIMARYLANGID(GetUserDefaultUILanguage())) {
+    case LANG_GERMAN: return 2;
+    case LANG_FRENCH: return 3;
+    case LANG_SPANISH: return 4;
+    case LANG_ITALIAN: return 5;
+    default: return 1;
+  }
+}
 #include <mmsystem.h>
 #undef interface
 #include <errno.h>
